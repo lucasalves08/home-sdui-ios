@@ -6,6 +6,11 @@ Home de um app de banco digital construída com **Server Driven UI**. O servidor
 
 Assim, o time de produto pode reorganizar a home, lançar um banner ou desligar uma seção **sem publicar uma nova versão na App Store**.
 
+<p align="center">
+  <img src="docs/home.png" width="300" alt="Home do app com saudação, saldo, atalhos, banner de cashback e carrossel de ofertas">
+  <br><sub>Screenshot gerado automaticamente pelo CI num simulador iOS.</sub>
+</p>
+
 > 🇺🇸 *A digital-banking home screen built with Server Driven UI: the backend describes the layout as JSON and the app renders it natively with SwiftUI, with offline cache, remote feature flags and automated tests.*
 
 ## Experimente o SDUI
