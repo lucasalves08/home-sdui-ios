@@ -50,6 +50,8 @@ jobs:
         run: |
           xcrun simctl boot "${{ steps.sim.outputs.udid }}" || true
           APP=$(find ~/Library/Developer/Xcode/DerivedData -name "HomeSDUI.app" -path "*iphonesimulator*" | head -1)
+          # Reinstala do zero para limpar preferências deixadas pelos testes de UI (ex.: saldo escondido)
+          xcrun simctl uninstall "${{ steps.sim.outputs.udid }}" dev.lucasalves.HomeSDUI || true
           xcrun simctl install "${{ steps.sim.outputs.udid }}" "$APP"
           xcrun simctl launch "${{ steps.sim.outputs.udid }}" dev.lucasalves.HomeSDUI -useBundledHome
           sleep 8
