@@ -1,0 +1,42 @@
+# Projeto Xcode gerado pelo XcodeGen: `brew install xcodegen && xcodegen generate`
+name: HomeSDUI
+options:
+  bundleIdPrefix: dev.lucasalves
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  HomeSDUIKit:
+    path: HomeSDUIKit
+targets:
+  HomeSDUI:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: HomeSDUIKit
+    info:
+      path: App/Info.plist
+      properties:
+        UILaunchScreen: {}
+        CFBundleDisplayName: Home SDUI
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+  HomeSDUIUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.9"
+    dependencies:
+      - target: HomeSDUI
+schemes:
+  HomeSDUI:
+    build:
+      targets:
+        HomeSDUI: all
+    test:
+      targets:
+        - HomeSDUIUITests

@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  package-tests:
+    name: Testes unitários (SPM)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versões
+        run: swift --version && xcodebuild -version
+      - name: swift test
+        working-directory: HomeSDUIKit
+        run: swift test
+
+  app:
+    name: App + testes de UI (simulador iOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+      - name: Gerar projeto
+        run: xcodegen generate
+      - name: Escolher simulador
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)["devices"]
+          ios = [(rt, d) for rt, ds in data.items() if "iOS" in rt for d in ds if d["name"].startswith("iPhone")]
+          ios.sort(key=lambda x: x[0])
+          print(ios[-1][1]["udid"])
+          ')
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+      - name: Build e testes de UI
+        run: |
+          xcodebuild test \
+            -project HomeSDUI.xcodeproj \
+            -scheme HomeSDUI \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Screenshot da home
+        if: always()
+        run: |
+          xcrun simctl boot "${{ steps.sim.outputs.udid }}" || true
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -name "HomeSDUI.app" -path "*iphonesimulator*" | head -1)
+          xcrun simctl install "${{ steps.sim.outputs.udid }}" "$APP"
+          xcrun simctl launch "${{ steps.sim.outputs.udid }}" dev.lucasalves.HomeSDUI -useBundledHome
+          sleep 8
+          mkdir -p screenshots
+          xcrun simctl io "${{ steps.sim.outputs.udid }}" screenshot screenshots/home.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots/

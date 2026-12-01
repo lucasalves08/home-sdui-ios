@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "components": [
+    { "id": "header", "type": "header", "data": { "greeting": "Olá, Lucas", "avatarInitials": "LS" } },
+    { "id": "balance", "type": "balance", "data": { "title": "Saldo disponível", "amount": 4821.37, "currency": "BRL" } },
+    {
+      "id": "shortcuts",
+      "type": "shortcuts",
+      "data": {
+        "items": [
+          { "id": "pix", "title": "Pix", "icon": "arrow.left.arrow.right", "deeplink": "app://pix" },
+          { "id": "boleto", "title": "Pagar", "icon": "barcode", "deeplink": "app://boleto" },
+          { "id": "transfer", "title": "Transferir", "icon": "arrow.up.right", "deeplink": "app://transfer" },
+          { "id": "card", "title": "Cartão", "icon": "creditcard", "deeplink": "app://card" }
+        ]
+      }
+    },
+    {
+      "id": "promo-cashback",
+      "type": "banner",
+      "data": { "title": "Ganhe 5% de cashback", "subtitle": "Em compras no cartão até o fim do mês", "deeplink": "app://offer/cashback" }
+    },
+    {
+      "id": "for-you",
+      "type": "carousel",
+      "data": {
+        "title": "Para você",
+        "items": [
+          { "id": "cdb", "title": "CDB 110% do CDI", "subtitle": "Liquidez diária", "deeplink": "app://offer/cdb" },
+          { "id": "limit", "title": "Limite extra", "subtitle": "Até R$ 2.000 disponíveis", "deeplink": "app://offer/limit" },
+          { "id": "insurance", "title": "Seguro celular", "subtitle": "A partir de R$ 9,90/mês", "deeplink": "app://offer/insurance" }
+        ]
+      }
+    },
+    { "id": "future-widget", "type": "stories", "data": { "items": [] } }
+  ]
+}

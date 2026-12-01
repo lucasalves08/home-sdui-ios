@@ -1,0 +1,12 @@
+# Gerados pelo XcodeGen
+*.xcodeproj
+App/Info.plist
+
+# Build
+.build/
+.swiftpm/
+DerivedData/
+build/
+screenshots/
+xcuserdata/
+.DS_Store
