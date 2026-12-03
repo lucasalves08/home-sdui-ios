@@ -34,8 +34,12 @@ jobs:
           import json, sys
           data = json.load(sys.stdin)["devices"]
           ios = [(rt, d) for rt, ds in data.items() if "iOS" in rt for d in ds if d["name"].startswith("iPhone")]
-          ios.sort(key=lambda x: x[0])
-          print(ios[-1][1]["udid"])
+          # Prefere um iPhone Pro (tela alta, com Dynamic Island) do runtime mais novo
+          pro = [x for x in ios if x[1]["name"].endswith(" Pro")]
+          pool = pro or ios
+          pool.sort(key=lambda x: (x[0], x[1]["name"]))
+          print(pool[-1][1]["udid"], file=sys.stderr)
+          print(pool[-1][1]["udid"])
           ')
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
       - name: Build e testes de UI
