@@ -43,6 +43,11 @@
         ]
       }
     },
+    {
+      "id": "invite",
+      "type": "banner",
+      "data": { "title": "Convide um amigo", "subtitle": "Vocês dois ganham R$ 20", "deeplink": "app://offer/invite" }
+    },
     { "id": "future-widget", "type": "stories", "data": { "items": [] } }
   ]
 }

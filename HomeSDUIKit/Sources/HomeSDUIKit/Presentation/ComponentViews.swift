@@ -24,16 +24,16 @@ struct ComponentView: View {
     }
 }
 
-/// Brand colors. `tint` adapts so green text and icons stay readable in dark mode.
+/// Black and white on purpose, so the app does not resemble any real bank. Orange marks small details only.
 private enum Palette {
-    static let brand = Color(red: 0.04, green: 0.42, blue: 0.29)
-    static let brandDark = Color(red: 0.02, green: 0.27, blue: 0.20)
-    static let highlight = Color(red: 0.84, green: 0.95, blue: 0.45)
-    static let ink = Color(red: 0.05, green: 0.15, blue: 0.11)
+    static let ink = Color(white: 0.09)
+    static let accent = Color(red: 0.94, green: 0.32, blue: 0.22)
+    static let surface = Color.secondary.opacity(0.12)
+}
 
-    static func tint(_ scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(red: 0.36, green: 0.80, blue: 0.60) : brand
-    }
+/// Lets horizontal lists scroll to the edges of the screen, past the home margin.
+enum HomeLayout {
+    static let margin: CGFloat = 20
 }
 
 private extension View {
@@ -53,7 +53,7 @@ struct HeaderView: View {
                 .font(.headline)
                 .foregroundStyle(.white)
                 .frame(width: 44, height: 44)
-                .background(Circle().fill(Palette.brand))
+                .background(Circle().fill(Palette.ink))
             Text(data.greeting).font(.title2.bold())
             Spacer()
         }
@@ -84,11 +84,7 @@ struct BalanceView: View {
                 .accessibilityIdentifier("balance.value")
         }
         .foregroundStyle(.white)
-        .card(LinearGradient(
-            colors: [Palette.brand, Palette.brandDark],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        ))
+        .card(Palette.ink)
     }
 
     private var formatted: String {
@@ -99,19 +95,17 @@ struct BalanceView: View {
 struct ShortcutsView: View {
     let data: ShortcutsData
     let onTap: @MainActor (String) -> Void
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 16) {
+            HStack(spacing: 24) {
                 ForEach(data.items) { item in
                     Button { onTap(item.deeplink) } label: {
                         VStack(spacing: 8) {
                             Image(systemName: item.icon)
                                 .font(.title3)
-                                .foregroundStyle(Palette.tint(colorScheme))
-                                .frame(width: 60, height: 60)
-                                .background(Circle().fill(Palette.tint(colorScheme).opacity(0.14)))
+                                .frame(width: 68, height: 68)
+                                .background(Circle().fill(Palette.surface))
                             Text(item.title).font(.caption)
                         }
                     }
@@ -129,12 +123,18 @@ struct BannerView: View {
 
     var body: some View {
         Button { onTap(data.deeplink) } label: {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(data.title).font(.headline)
-                Text(data.subtitle).font(.subheadline).opacity(0.8)
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(data.title).font(.headline)
+                    Text(data.subtitle).font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.right.circle.fill")
+                    .font(.title)
+                    .foregroundStyle(Palette.accent)
+                    .accessibilityHidden(true)
             }
-            .foregroundStyle(Palette.ink)
-            .card(Palette.highlight)
+            .card(Palette.surface)
         }
         .buttonStyle(.plain)
     }
@@ -143,7 +143,6 @@ struct BannerView: View {
 struct CarouselView: View {
     let data: CarouselData
     let onTap: @MainActor (String) -> Void
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -155,16 +154,17 @@ struct CarouselView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(item.title)
                                     .font(.subheadline.bold())
-                                    .foregroundStyle(Palette.tint(colorScheme))
                                 Text(item.subtitle).font(.caption).foregroundStyle(.secondary)
                             }
                             .frame(width: 160, alignment: .leading)
-                            .card(Palette.tint(colorScheme).opacity(0.10))
+                            .card(Palette.surface)
                         }
                         .buttonStyle(.plain)
                     }
                 }
+                .padding(.horizontal, HomeLayout.margin)
             }
+            .padding(.horizontal, -HomeLayout.margin)
         }
     }
 }

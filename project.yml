@@ -18,7 +18,7 @@ targets:
       path: App/Info.plist
       properties:
         UILaunchScreen: {}
-        CFBundleDisplayName: Home SDUI
+        CFBundleDisplayName: Mosaico
     settings:
       base:
         SWIFT_VERSION: "5.9"

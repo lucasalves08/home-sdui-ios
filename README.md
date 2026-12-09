@@ -1,4 +1,4 @@
-# Home SDUI · iOS
+# Mosaico · iOS
 
 [![CI](https://github.com/lucasalves08/home-sdui-ios/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasalves08/home-sdui-ios/actions/workflows/ci.yml)
 
@@ -7,7 +7,7 @@ Home de um app de banco digital construída com **Server Driven UI**. O servidor
 Assim, o time de produto pode reorganizar a home, lançar um banner ou desligar uma seção **sem publicar uma nova versão na App Store**.
 
 <p align="center">
-  <img src="docs/home.png" width="300" alt="Home do app com saudação, saldo, atalhos, banner de cashback e carrossel de ofertas">
+  <img src="docs/home.png" width="300" alt="Home do app com saudação, saldo, atalhos, banners e carrosséis de ofertas e objetivos">
   <br><sub>Screenshot gerado automaticamente pelo CI num simulador iOS.</sub>
 </p>
 
