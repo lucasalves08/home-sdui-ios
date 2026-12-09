@@ -41,7 +41,7 @@ public struct HomeView: View {
                         ComponentView(component: component, viewModel: viewModel)
                     }
                 }
-                .padding(20)
+                .padding(HomeLayout.margin)
             }
             .refreshable { await viewModel.load() }
             .accessibilityIdentifier("home.list")
