@@ -1,4 +1,4 @@
-# Home SDUI · iOS
+# Mosaico · iOS
 
 Portfolio project: the home screen of a digital bank built with Server Driven UI. The server sends JSON
 (`Server/home.json`) saying which blocks appear and in what order; the app renders them natively in SwiftUI.
